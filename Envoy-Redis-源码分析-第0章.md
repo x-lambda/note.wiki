@@ -1,5 +1,3 @@
-# `Envoy-Redis`源码分析 第0章
-
 ### 序
 
 在遍地微服务的今天，`Service Mesh`蓄势待发，伺机一统江湖。恰好部门`Service Mesh`架构就是基于`Envoy`搭建的，并且高度依赖`Envoy`。而在过去的几个月，由于业务需要，正好有时间阅读了`redis proxy`相关的代码，同时发现当前网络上，关于这块的源码讲解甚少。因此决定写几篇文章，弥补此处的空白。
@@ -25,7 +23,7 @@
 
 开始分析源码之前，我们还需要了解一下`Envoy`使用场景。在`Service Mesh`出现之前，服务端常见的架构，如下图
 
-![传统后端服务架构](./envoy_0_1.png)
+![传统后端服务架构](https://github.com/x-lambda/note/blob/master/envoy/0/envoy_0_1.png)
 
 我们的服务依赖2个服务，账号服务和支付服务。通常都是对应的部门/业务方提供`HTTP/GRPC`接口供我们调用。以`HTTP`接口为例(最常见方式)，我们的服务会直接调用`account.xx.co`开头的域名，然后`slb`帮我们找到对应的实例，把数据转发过去。同理，当调用支付接口时，会发起一次`url: pay.xx.co`的`HTTP`调用。这其中完整的链路会涉及到`DNS`解析，`slb`动态加载等。
 
@@ -33,13 +31,13 @@
 
 当`Service Mesh`出现后，服务的部署情况发生了变化，见下图
 
-![Service Mesh](./envoy_0_3.png)
+![Service Mesh](https://github.com/x-lambda/note/blob/master/envoy/0/envoy_0_3.png)
 
 可以看见这个叫`sidecar`的东西代替了`SLB`和`redis-proxy(twemproxy)`的功能。实际中这个`sidecar`叫伴生容器，配合`k8s`可以方便的部署服务。这个`sidecar`上就运行着`Envoy`二进制文件。只需要配置一下，就可以代理我们的账号和支付以及`redis`服务。
 
 当然真实生产环境中，业务的依赖会很多，很复杂，于是`Service Mesh`部署起来就会变成如下场景
 
-![Service Mesh网格](./envoy_0_4.png)
+![Service Mesh网格](https://github.com/x-lambda/note/blob/master/envoy/0/envoy_0_4.png)
 
 ##### 使用方式
 
