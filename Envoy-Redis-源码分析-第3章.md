@@ -232,7 +232,7 @@ SplitRequestPtr InstanceImpl::makeRequest(Common::Redis::RespValuePtr&& request,
 3. 接收上游的响应，把结果转给下游
 
 今天只讲了第1步，但是由于`c++`代码的复杂性，以及`envoy-redis`的设计【吐槽一下`request/callback`不停的转换】，导致代码比较难读。
-如果想透传理解代理`redis`的过程，需要读者反复阅读源码。
+如果想透彻理解代理`redis`的过程，需要读者反复阅读源码。
 
 
 
