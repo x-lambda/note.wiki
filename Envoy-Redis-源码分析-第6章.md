@@ -295,7 +295,7 @@ Prefix::Prefix(const envoy::extensions::filters::network::redis_proxy::v3::Redis
 
 我们对比着配置看，不难想象，这里的`Prefix`对象就是配置中的`routes`下面的一个对象封装。所以`Prefix.prefix_`就对应着字符串配置，`Prefix.upstream_`对应着`cluster`信息。例如根据下面的配置，我们就能得到3个`Prefix`对象。
 
-![img](./envoy_6_0.png)
+![img](https://github.com/x-lambda/note/blob/master/envoy/6/envoy_6_0.png)
 
 ```c++
 Prefix:{ prefix_: "a", upstream_: 对应my_redis_0的集群信息}
