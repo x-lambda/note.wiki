@@ -46,7 +46,7 @@ lb_policy: ROUND_ROBIN
 # lb_policy: MAGLEV
 ```
 
-`envoy`实现了几套常用的`hash`算法，文档:[doc](https://www.envoyproxy.io/docs/envoy/v1.16.0/intro/arch_overview/upstream/load_balancing/load_balancing.html?highlight=load balance)
+`envoy`实现了几套常用的`hash`算法，文档:[doc](https://www.envoyproxy.io/docs/envoy/v1.16.0/intro/arch_overview/upstream/load_balancing/load_balancing.html)
 
 
 
